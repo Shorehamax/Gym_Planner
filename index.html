@@ -6,6 +6,61 @@
 article{background:#181c1b;border:1px solid var(--edge);border-radius:20px;padding:clamp(16px,3vw,34px)}h2{margin:0 0 20px;font-size:26px;letter-spacing:-.8px}h3{margin:24px 0 12px;font-size:17px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.choice{display:flex;align-items:center;text-align:left;gap:16px;padding:20px;position:relative;border-radius:14px}.choice svg{width:34px;flex:none;color:var(--lime)}.choice i{margin-left:auto;width:18px;height:18px;border:1px solid #68716b;border-radius:100%;flex:none}.choice div{font-size:18px}.choice p{font-size:14px;font-weight:400;margin:2px 0 0}button[aria-pressed=true]{background:#293424;border-color:var(--lime)}[aria-pressed=true] i{background:var(--lime);box-shadow:inset 0 0 0 4px #293424}.bar{border-top:1px solid var(--edge);margin-top:26px;padding-top:22px;flex-wrap:wrap}.primary{background:var(--lime);border-color:var(--lime);color:#121a0b;padding:13px 26px}.primary:hover{background:#deffab}label{display:block;min-width:0;font-size:15px;color:#d3dad4}input,select{width:100%;display:block;margin:8px 0 14px}input[type=checkbox]{display:inline;width:auto;margin-right:8px;accent-color:var(--lime)}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.days button{padding:12px 0}footer{padding:22px 0 44px;font-size:13px;flex-wrap:wrap}.session{break-inside:avoid;margin:16px 0;padding:18px;background:#212623;border-radius:12px}.session h3{margin:0 0 10px;color:var(--lime)}.line{border-top:1px solid var(--edge);padding:9px 0;font-size:15px}.line span:last-child{white-space:nowrap}.line button{font-size:12px;padding:4px 8px;margin-left:8px}#warning{color:#ffbb91}
 @media(max-width:680px){.grid{grid-template-columns:1fr;gap:9px}.choice{padding:14px;gap:12px}.choice div{font-size:16px}.choice p,nav button{font-size:12px}canvas{width:48%;height:auto;top:50%;right:-5%}section{padding:28px 0 20px}section p{max-width:62%;font-size:13px}h1{font-size:9vw}h2{font-size:22px}header{height:62px}.line{font-size:13px}.session{padding:12px}.bar{gap:8px}.bar button{padding:11px 14px}nav button{letter-spacing:-.4px}.days{gap:3px}.days button{font-size:13px}}
 @media print{body,body *{color:black!important;background:white!important;border-color:#ccc!important}button,footer,section,nav,em,.bar,#feedback{display:none!important}article,main,header{width:100%;padding:0;border:0}header{height:40px}.session{border:1px solid;padding:10px;margin:9px 0}.line{padding:4px}h2,h3,p{break-after:avoid}p{font-size:13px}}
+body{isolation:isolate}
+body:before,body:after{content:"";pointer-events:none;position:fixed;inset:0;z-index:-2}
+body:before{background:radial-gradient(ellipse at 75% 24%,#a6fe4719,transparent 39%),radial-gradient(ellipse at 18% 78%,#71eb9210,transparent 36%);animation:breathe 13s ease-in-out infinite alternate}
+body:after{background-image:radial-gradient(#cbff9138 .8px,transparent 1px);background-size:27px 27px;mask-image:linear-gradient(110deg,#000,transparent 36%,transparent 60%,#000);animation:drift 22s linear infinite}
+@keyframes drift{to{background-position:54px -54px}}
+@keyframes breathe{to{transform:scale(1.23) translate(-6%,4%);opacity:.55}}
+@keyframes float{50%{transform:translateY(calc(-50% - 9px)) rotate(5deg) scale(1.035)}}
+@keyframes arrive{from{opacity:0;transform:translateY(14px) scale(.985)}}
+@keyframes pop{40%{transform:scale(1.24)}}
+@keyframes sheen{from{background-position:150% 0}to{background-position:-50% 0}}
+@keyframes ripple{to{transform:translate(-50%,-50%) scale(16);opacity:0}}
+@keyframes fill{from{transform:scaleX(0)}}
+canvas{animation:float 6s ease-in-out infinite;transition:translate .8s ease-out,filter .6s}
+section:hover canvas{filter:drop-shadow(0 0 14px #beff622e)}
+#intro{animation:arrive .55s ease-out}
+article{background:#181c1bf5;box-shadow:0 20px 80px #0003}
+.enter{animation:arrive .4s cubic-bezier(.2,.7,.2,1)}
+.enter :is(.choice,.session,.grid>label,.phase){animation:arrive .44s ease-out backwards;animation-delay:calc(var(--i,0)*55ms)}
+button,select,input,.session,.line,.phase,.week>*{transition:background-color .24s,border-color .24s,box-shadow .25s,transform .25s,color .25s}
+button{position:relative;overflow:hidden;touch-action:manipulation}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+button:enabled:active{transform:scale(.955);transition-duration:.08s}
+.choice svg,.choice i,em{transition:transform .4s cubic-bezier(.2,.8,.3,1.5),background .3s}
+.choice[aria-pressed=true] i{animation:pop .4s}
+.choice[aria-pressed=true]{box-shadow:inset 0 0 30px #bdff6210}
+.primary{background-image:linear-gradient(110deg,transparent 40%,#ffffff85,transparent 60%);background-size:300% 100%;animation:sheen 1.1s ease 1}
+nav .on{border-color:#40483b}nav .on:before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--lime);transform-origin:left;animation:fill .5s ease-out}
+nav button{border:0;box-shadow:inset 0 3px var(--edge)}
+.wave{position:fixed;width:16px;height:16px;pointer-events:none;z-index:10;border-radius:50%;background:#cbff9555;transform:translate(-50%,-50%);animation:ripple .5s ease-out forwards}
+@media(hover:hover){
+button:enabled:hover{transform:translateY(-2px);box-shadow:0 5px 18px #0003}
+nav button:enabled:hover{color:var(--lime);box-shadow:inset 0 3px var(--lime)}
+.choice:hover svg{transform:rotate(-9deg) scale(1.17)}
+.primary:hover{animation:sheen 1.5s ease infinite;box-shadow:0 5px 26px #beff652e}
+strong:hover em{transform:skew(-32deg) scaleY(1.22)}
+.session:hover,.phase:hover{border-color:#6d8654;transform:translateY(-2px)}
+.line:hover{background:#bcff6509;transform:translateX(3px)}
+}
+.done nav{display:none}.done section{padding:30px 0}.done h1{font-size:clamp(32px,5vw,56px)}.done canvas{width:30%}
+#report h2{margin:5px 0;font-size:32px}.actions{display:flex;gap:10px;flex-wrap:wrap}
+.summary{flex-wrap:wrap;margin-bottom:14px}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:24px 0}
+.week>*{padding:12px 0;text-align:center;font-size:14px;border-radius:10px;background:#212623;color:var(--dim);font-weight:600}
+.week button{background:#2a3724;color:var(--lime);border-color:#526442}
+.week i{display:block;height:5px;width:16px;border-radius:5px;margin:8px auto 0;background:currentColor}
+.week .off i{opacity:.25}.week .easy{color:#addecf;background:#20342e;border-color:#41665b}
+.session,.phase{border:1px solid #363e38;scroll-margin:20px}
+.session h3{font-size:21px}.session h3 span{color:var(--dim);font:13px monospace}
+.line{padding:12px 0}.line button{border-radius:25px;background:transparent;color:var(--dim)}
+.line span:last-child{color:var(--lime);font:600 15px monospace}
+.phase{padding:16px;background:#202522;border-radius:12px}.phase p{margin-bottom:0}
+#feedback{margin-top:24px}.done article{scroll-margin:12px}
+@media(max-width:680px){.done canvas{width:37%}.done h1{max-width:68%}.week{gap:4px}.week>*{font-size:12px}.line span:last-child{font-size:13px}.session h3{font-size:17px}.session h3 span{font-size:11px}.actions button{padding:10px 14px}.line button{margin-left:4px}.done section p{max-width:66%}}
+@media(prefers-reduced-motion:reduce),print{*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.wave{display:none}button:enabled:hover,button:enabled:active,.line:hover,.session:hover,.phase:hover,.choice:hover svg,strong:hover em{transform:none}}
+@media print{.week,.actions,body:before,body:after{display:none}.phase{break-inside:avoid}}
 </style>
 <header><strong><em></em>REPFORM</strong><button id="lang">简体中文</button></header>
 <main><section><canvas width="800" height="560" aria-hidden="true"></canvas><div id="intro"></div></section><nav></nav><article></article></main><footer></footer>
@@ -38,7 +93,8 @@ function go(n){
  if(n>step && step===2 && !data.days.length){$('#warning').textContent=t('Choose at least one training day.','请至少选择一个训练日。');return}
  if(n===4){for(let el of document.querySelectorAll('input'))if(!el.reportValidity())return
  feedback=0;build()}
- step=n;render();if(innerWidth<680||step===4)$('nav').scrollIntoView()
+ step=n;render();enter()
+ window.scrollTo({top:step!==4&&innerWidth<680?$('nav').getBoundingClientRect().top+scrollY-10:0,behavior:reduced.matches?'instant':'smooth'})
 }
 function render(){
  document.documentElement.lang=zh?'zh-Hans':'en'
@@ -54,7 +110,10 @@ function render(){
  if(step===1)html='<h2>'+t('How do you train?','你的训练条件')+'</h2><div class="grid">'+select('level',t('Experience','经验'),words('New to lifting|Returning after a break|Training regularly|Advanced','新手|恢复训练|规律训练|进阶'))+select('equip',t('Equipment','器械'),gear())+select('focus',t('Extra focus','重点部位'),words('Balanced|Upper body|Lower body|Core','全身均衡|上肢|下肢|核心'))+select('cardio',t('Cardio preference','有氧偏好'),words('Brisk walking|Cycling|Swimming|No scheduled cardio','快走|骑车|游泳|不安排有氧'))+'</div><h3>'+t('Movements to exclude','排除动作')+'</h3>'+words('Overhead presses|Knee-dominant exercises|Hip hinges|Upper-body pushing|Upper-body pulling|Direct core work','过头推举|膝主导动作|髋铰链动作|上肢推|上肢拉|核心专项').map((s,i)=>`<label><input type="checkbox" ${data.avoid.includes(i)?'checked':''} onchange="flip('avoid',${i},this)">${s}</label>`).join('')+'<p>'+t('Filters cover movement patterns only. For injuries or medical restrictions, get individual guidance before training.','筛选仅针对动作模式。如有伤病或医疗限制，请先咨询专业人士。')+'</p>'
  if(step===2)html='<h2>'+t('When can you train?','你在哪几天训练？')+'</h2><div class="days">'+days().map((s,i)=>`<button aria-pressed="${data.days.includes(i)}" onclick="flip('days',${i},this)">${s}</button>`).join('')+'</div><h3>'+t('Time per session','每次时间')+'</h3><div class="days" style="grid-template-columns:repeat(4,1fr)">'+[20,30,45,60].map(x=>`<button aria-pressed="${data.time===x}" onclick="data.time=${x};render()">${x}${t(' min','分钟')}</button>`).join('')+'</div><p>'+t('Consecutive days may include lighter recovery sessions.','连续训练日可能会安排轻松恢复。')+'</p>'
  if(step===3)html='<h2>'+t('Your starting point','你的起点')+'</h2><p>'+t('Optional · Measurements appear in your report. Training volume depends on experience and recovery.','可选 · 身体数据会显示在报告中。训练量根据经验和恢复情况调整。')+'</p><div class="grid">'+metric('age',t('Age (18+)','年龄（18岁以上）'),18,110)+metric('height',t('Height (cm)','身高（厘米）'),80,260)+metric('weight',t('Weight (kg)','体重（公斤）'),25,500)+metric('fat',t('Estimated body fat (%)','预估体脂率（%）'),2,80)+'</div>'+select('sleep',t('Recovery lately','近期恢复情况'),words('Typical|Low energy or poor sleep|Well rested','一般|疲劳或睡眠不足|休息充分'))
- if(step===4)return report()
+ document.body.classList.toggle('done',step===4)
+ if(step===4){
+ $('#intro').innerHTML='<small>'+t('YOUR TRAINING PLAN','专属训练计划')+'</small><h1>'+t('Your next <span>4 weeks.</span>','接下来的 <span>四周</span>')+'</h1><p>'+t('Jump to a day, swap exercises or download your plan.','选择训练日，替换动作或下载计划。')+'</p>'
+ return report()}
  $('article').innerHTML=html+'<div role="alert" id="warning"></div><div class="row bar">'+(step?'<button onclick="go(step-1)">← '+t('Back','上一步')+'</button>':'<p>'+t('Step 1 of 4','第 1 步，共 4 步')+'</p>')+'<button class="primary" onclick="go(step+1)">'+(step===3?t('Generate plan','生成计划'):t('Continue','继续'))+' &nbsp; →</button></div>'
 }
 $('#lang').onclick=()=>{zh=!zh;render()}
@@ -93,29 +152,142 @@ function report(){
  const cardio=words('Brisk walk|Bike ride|Swim','快走|骑车|游泳')[d.cardio]
  let workouts=plan.map(({day,moves,rest,sets,cardio:minutes},i)=>{
  const heading=moves.length?t('Strength','力量训练'):minutes?t('Cardio','有氧'):t('Rest','休息')
- return '<div class="session"><h3>'+days()[day]+' &nbsp; / &nbsp; '+heading+'</h3>'+moves.map(({k,v},j)=>{
+ return '<div class="session"><h3 class="row">'+days()[day]+' / '+heading+'<span>'+(moves.length?t(rest+' sec rest','组间休息 '+rest+' 秒'):'')+'</span></h3>'+moves.map(({k,v},j)=>{
  let reps=k===5?'6–10':d.goal===2&&d.level>1&&d.equip!==2?'5–8':d.goal===3?'10–15':'8–12'
  return `<div class="line row"><span>${options(k)[v]}<button onclick="swap(${i},${j})">${t('Swap','替换')}</button></span><span>${Math.max(1,sets-(feedback===2?1:0))} × ${reps}</span></div>`
- }).join('')+(moves.length?'<p>'+t('Rest '+rest+' sec between sets.','组间休息 '+rest+' 秒。')+'</p>':'')+(minutes?'<div class="line row"><span>'+cardio+'</span><span>'+minutes+t(' min',' 分钟')+'</span></div>':'')+'</div>'
+ }).join('')+(minutes?'<div class="line row"><span>'+cardio+'</span><span>'+minutes+t(' min',' 分钟')+'</span></div>':'')+'</div>'
  }).join('')
  const tips=words('Week 1 · Learn the movements and finish each set with a few reps left.|Week 2 · Add a rep where comfortable, within the listed range.|Week 3 · If all sets feel easy at the top of the range, try a small weight increase or a slower lowering phase.|Week 4 · Repeat your best comfortable week. Record the load and reps for next month.','第 1 周 · 熟悉动作，每组保留几次余力。|第 2 周 · 在建议范围内，轻松完成时可加一次。|第 3 周 · 所有组都能轻松达到次数上限时，略加重量或放慢下放速度。|第 4 周 · 重复最适合自己的训练周，记录重量和次数。')
- $('article').innerHTML=`<div id="report"><h2>${goals()[d.goal]} · ${t('4 weeks','四周计划')}</h2><b>${gear()[d.equip]} · ${d.time}${t(' min available per session',' 分钟可用时间 / 次')}</b><p>${stats.join(' · ')}</p>
- <p>${t('Repeat this schedule each week. Start with 5 minutes of easy movement. Numbers show sets × reps, per side when applicable. Rest on unlisted days.','每周重复此安排。先轻松热身 5 分钟。数字表示组数 × 次数，单侧动作每侧完成。其余日期休息。')}</p>
- ${!plan.some(x=>x.moves.length)?'<p>'+t('All strength patterns excluded. Edit your filters to include strength work.','已排除所有力量动作，可修改筛选条件。')+'</p>':''}
- ${workouts}<h3>${t('How to progress','每周进阶')}</h3>${tips.map(s=>'<p>'+s+'</p>').join('')}
+ $('article').innerHTML=`<div id="report"><div class="row summary"><h2>${goals()[d.goal]}</h2><div class="actions"><button onclick="go(3)">← ${t('Edit','修改')}</button><button class="primary" onclick="downloadPDF()">↓ ${t('Download PDF','下载 PDF')}</button></div></div>
+ <b class="meta">${gear()[d.equip]} · ${d.time}${t(' min available per session',' 分钟可用时间 / 次')}</b><p class="measure">${stats.join(' · ')}</p>
+ <div class="week">${days().map((name,i)=>{
+ let j=plan.findIndex(x=>x.day===i)
+ return j<0?'<div class="off">'+name+'<i></i></div>':'<button class="'+(plan[j].moves.length?'':'easy')+'" onclick="jump('+j+')">'+name+'<i></i></button>'
+ }).join('')}</div>
+ <p class="guide">${t('Repeat this schedule each week. Start with 5 minutes of easy movement. Numbers show sets × reps, per side when applicable. Rest on unlisted days.','每周重复此安排。先轻松热身 5 分钟。数字表示组数 × 次数，单侧动作每侧完成。其余日期休息。')}</p>
+ ${!plan.some(x=>x.moves.length)?'<p class="guide">'+t('All strength patterns excluded. Edit your filters to include strength work.','已排除所有力量动作，可修改筛选条件。')+'</p>':''}
+ ${workouts}<h3>${t('How to progress','每周进阶')}</h3><div class="grid">${tips.map(s=>'<div class="phase"><b>'+s.split(' · ')[0]+'</b><p>'+s.split(' · ')[1]+'</p></div>').join('')}</div>
  <div id="feedback">${selectFeedback()}</div>
- <p><b>${words('Keep a comfortable pace.|Next session, add one rep within the range if form stays steady.|Reduced by one set where possible. Keep the load easy and pause progression.','保持舒适节奏。|下次动作稳定时，在范围内增加一次。|已尽量减少一组。减轻负荷，暂停进阶。')[feedback]}</b></p>
- <p>${t('General adult fitness only. Stop if you feel pain or dizziness. Choose cardio you can do comfortably. The CDC recommends working toward 150 minutes of moderate activity and at least two strength days weekly. Short schedules or filters may leave gaps.','仅供成人日常健身参考。疼痛或头晕时停止。选择能舒适完成的有氧运动。CDC 建议每周逐步达到 150 分钟中等强度运动及至少两天力量训练。时间或动作限制可能导致训练不足。')}</p></div>
- <div class="row bar"><button onclick="go(3)">← ${t('Edit','修改')}</button><button onclick="savePlan()">↓ ${t('Download plan','下载计划')}</button><button class="primary" onclick="print()">${t('Print / Save PDF','打印 / 保存 PDF')}</button></div>`
+ <p id="advice"><b>${words('Keep a comfortable pace.|Next session, add one rep within the range if form stays steady.|Reduced by one set where possible. Keep the load easy and pause progression.','保持舒适节奏。|下次动作稳定时，在范围内增加一次。|已尽量减少一组。减轻负荷，暂停进阶。')[feedback]}</b></p>
+ <p id="safety">${t('General adult fitness only. Stop if you feel pain or dizziness. Choose cardio you can do comfortably. The CDC recommends working toward 150 minutes of moderate activity and at least two strength days weekly. Short schedules or filters may leave gaps.','仅供成人日常健身参考。疼痛或头晕时停止。选择能舒适完成的有氧运动。CDC 建议每周逐步达到 150 分钟中等强度运动及至少两天力量训练。时间或动作限制可能导致训练不足。')}</p></div>
+ <div class="row bar"><button onclick="go(3)">← ${t('Edit','修改')}</button><button onclick="savePlan()">↓ ${t('Save offline HTML','保存离线网页')}</button><button class="primary" onclick="downloadPDF()">↓ ${t('Download PDF','下载 PDF')}</button></div>`
 }
 function selectFeedback(){return '<h3>'+t('Weekly check-in','每周反馈')+'</h3><select aria-label="'+t('Difficulty','难度')+'" onchange="feedback=+this.value;report()">'+words('Just right|Too easy|Too hard','正合适|太轻松|太难').map((s,i)=>'<option '+(i===feedback?'selected':'')+' value="'+i+'">'+s+'</option>').join('')+'</select>'}
 function swap(i,j){let m=plan[i].moves[j];m.v=(m.v+1)%options(m.k).length;report()}
 function savePlan(){
  const copy=$('#report').cloneNode(true)
- copy.querySelectorAll('button,#feedback').forEach(e=>e.remove())
+ copy.querySelectorAll('button,#feedback,.week,.actions').forEach(e=>e.remove())
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob(['<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Repform</title><style>'+$('style').textContent+'</style><main><header><strong>REPFORM</strong></header><article>'+copy.innerHTML+'</article></main>'],{type:'text/html'}))
  a.download='Repform-4-weeks.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
-render()
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+function enter(){
+ const panel=$('article')
+ panel.querySelectorAll('.choice,.session,.grid>label,.phase').forEach((e,i)=>e.style.setProperty('--i',i%5))
+ panel.classList.remove('enter')
+ void panel.offsetHeight
+ panel.classList.add('enter')
+ panel.onanimationend=e=>{if(e.target===panel)setTimeout(()=>panel.classList.remove('enter'),300)}
+}
+document.addEventListener('pointerdown',e=>{
+ if(reduced.matches||!e.target.closest('button:enabled'))return
+ const r=document.createElement('div')
+ r.className='wave';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px'
+ document.body.append(r);setTimeout(()=>r.remove(),550)
+})
+$('section').onpointermove=e=>{
+ if(!reduced.matches&&e.pointerType==='mouse')$('canvas').style.translate=(e.clientX/innerWidth-.5)*28+'px '+(e.clientY/innerHeight-.25)*22+'px'
+}
+$('section').onpointerleave=()=>$('canvas').style.translate=''
+function jump(i){document.querySelectorAll('.session')[i].scrollIntoView({behavior:reduced.matches?'instant':'smooth'})}
+// Render the current report locally at twice the layout resolution, including CJK glyphs.
+function downloadPDF(){
+ const c=document.createElement('canvas');c.width=1600;c.height=2264
+ const g=c.getContext('2d'),lime='#c1fa65',gray='#bec6c0',white='#f6f8f4',pages=[]
+ g.scale(2,2)
+ function box(x,y,w,h,color,r=0){g.fillStyle=color;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
+ function text(s,x,y,size=18,color=white,bold=false,width=700){
+  g.font=(bold?'bold ':'')+size+'px Arial,sans-serif';g.fillStyle=color;g.fillText(s,x,y,width)
+ }
+ function paragraph(s,x,y,width,size=17,color=gray){
+  let line='';g.font=size+'px Arial,sans-serif'
+  for(let part of (zh?[...s]:s.split(/(?<= )/))){
+   if(g.measureText(line+part).width>width){text(line,x,y,size,color);y+=size+8;line=''}
+   line+=part
+  }
+  text(line,x,y,size,color);return y+size+8
+ }
+ function finish(){pages.push(Uint8Array.from(atob(c.toDataURL('image/jpeg',.95).split(',')[1]),ch=>ch.charCodeAt(0)))}
+ function start(title){
+  box(0,0,800,1132,'#101312')
+  for(let i=0;i<3;i++){g.save();g.translate(53+i*10,39);g.transform(1,0,-.32,1,0,0);box(0,0,7,22,lime);g.restore()}
+  text('REPFORM',89,60,24,white,true)
+  text(t('4-WEEK TRAINING PLAN','四周训练计划'),48,113,15,lime,true)
+  text(title,46,166,45,white,true,510)
+  g.drawImage($('canvas'),549,12,232,162)
+  box(48,1062,704,1,'#414943')
+  text('REPFORM   /   '+goals()[data.goal],48,1100,15,gray,true)
+  text('0'+(pages.length+1),721,1100,17,lime,true)
+ }
+ start(goals()[data.goal])
+ let y=196
+ for(let el of document.querySelectorAll('.meta,.measure,.guide')){
+  if(el.textContent)y=paragraph(el.textContent,48,y+10,700,17,el.classList.contains('meta')?lime:gray)
+ }
+ y+=10
+ for(let card of document.querySelectorAll('.session')){
+  const rows=card.querySelectorAll('.line'),h=78+rows.length*38
+  if(y+h>1048){finish();start(t('Weekly schedule','每周安排'));y=198}
+  box(48,y,704,h,'#202623',16)
+  text(card.querySelector('h3').firstChild.textContent,70,y+38,23,lime,true)
+  text(card.querySelector('h3 span').textContent,461,y+37,15,gray,false,265)
+  let rowY=y+56
+  for(const row of rows){
+   box(70,rowY,658,1,'#39413b')
+   text(row.firstChild.firstChild.textContent,70,rowY+26,18,white,false,490)
+   text(row.lastChild.textContent,586,rowY+26,18,lime,true,140)
+   rowY+=38
+  }
+  y+=h+16
+ }
+ finish();start(t('Weekly progression','每周进阶'))
+ y=200
+ for(let phase of document.querySelectorAll('.phase')){
+  box(48,y,704,114,'#202623',15)
+  text(phase.querySelector('b').textContent,70,y+34,20,lime,true)
+  paragraph(phase.querySelector('p').textContent,70,y+64,650,17,white)
+  y+=128
+ }
+ text(t('Weekly check-in','每周反馈')+'   /   '+$('#feedback select').selectedOptions[0].textContent,48,y+30,21,lime,true)
+ y=paragraph($('#advice').textContent,48,y+68,695,18,white)
+ box(48,y+18,704,1,'#39413b')
+ paragraph($('#safety').textContent,48,y+62,696)
+ finish()
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(pdfFile(pages));link.download='Repform-4-weeks.pdf'
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+}
+// Minimal PDF 1.4 container with one full-bleed JPEG per A4 page.
+function pdfFile(images){
+ const parts=[],offsets=[0],enc=new TextEncoder()
+ let length=0
+ function write(v){let bytes=typeof v==='string'?enc.encode(v):v;parts.push(bytes);length+=bytes.length}
+ function obj(n,s,stream){offsets[n]=length;write(n+' 0 obj\n<< '+s+' >>\n');if(stream){write('stream\n');write(stream);write('\nendstream\n')}write('endobj\n')}
+ write('%PDF-1.4\n%âãÏÓ\n')
+ obj(1,'/Type /Catalog /Pages 2 0 R')
+ obj(2,'/Type /Pages /Count '+images.length+' /Kids ['+images.map((_,i)=>(3+i*3)+' 0 R').join(' ')+']')
+ images.forEach((img,i)=>{
+  let id=3+i*3,cmd='q 595 0 0 842 0 0 cm /Im Do Q'
+  obj(id,'/Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im '+(id+1)+' 0 R >> >> /Contents '+(id+2)+' 0 R')
+  obj(id+1,'/Type /XObject /Subtype /Image /Width 1600 /Height 2264 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+img.length,img)
+  obj(id+2,'/Length '+cmd.length,cmd)
+ })
+ const xref=length
+ write('xref\n0 '+offsets.length+'\n0000000000 65535 f \n')
+ offsets.slice(1).forEach(n=>write(String(n).padStart(10,'0')+' 00000 n \n'))
+ write('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n')
+ return new Blob(parts,{type:'application/pdf'})
+}
+render();enter()
 </script></html>
