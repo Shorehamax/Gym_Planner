@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repform — Gym Planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101312;color:#f6f8f4;font:16px/1.5 Arial,sans-serif;--lime:#c1fa65;--edge:#363b39;--dim:#afb7b2}main,header,footer{width:min(980px,92%);margin:auto}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:76px;border-bottom:1px solid var(--edge)}strong{font-size:23px;letter-spacing:-1px}em{display:inline-block;background:var(--lime);width:7px;height:20px;transform:skew(-20deg);box-shadow:10px 0 var(--lime),20px 0 var(--lime);margin:0 31px 0 4px}button,select,input{font:inherit;color:inherit;background:#1c211f;border:1px solid #404743;border-radius:10px;padding:12px;min-width:0}button,select{cursor:pointer}button:hover,select:hover,input:focus{border-color:var(--lime)}button{font-weight:600}header button{font-size:14px;padding:7px 14px;border-radius:32px}section{position:relative;overflow:hidden;padding:44px 0 34px}canvas{position:absolute;width:40%;right:0;top:50%;transform:translateY(-50%);height:auto;z-index:-1}h1{font-size:clamp(38px,6vw,73px);letter-spacing:-.065em;line-height:1.02;margin:12px 0}h1 span,b,a,small{color:var(--lime)}small{font:700 12px monospace;letter-spacing:1.6px}p,footer{color:var(--dim);font-size:15px}p{margin:10px 0}nav{gap:8px;margin:0 0 24px}nav button{flex:1;border:0;border-top:3px solid var(--edge);border-radius:0;text-align:left;background:none;padding:12px 0 0;color:var(--dim);font-size:14px}nav .on{border-color:var(--lime);color:var(--lime)}
+article{background:#181c1b;border:1px solid var(--edge);border-radius:20px;padding:clamp(16px,3vw,34px)}h2{margin:0 0 20px;font-size:26px;letter-spacing:-.8px}h3{margin:24px 0 12px;font-size:17px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.choice{display:flex;align-items:center;text-align:left;gap:16px;padding:20px;position:relative;border-radius:14px}.choice svg{width:34px;flex:none;color:var(--lime)}.choice i{margin-left:auto;width:18px;height:18px;border:1px solid #68716b;border-radius:100%;flex:none}.choice div{font-size:18px}.choice p{font-size:14px;font-weight:400;margin:2px 0 0}button[aria-pressed=true]{background:#293424;border-color:var(--lime)}[aria-pressed=true] i{background:var(--lime);box-shadow:inset 0 0 0 4px #293424}.bar{border-top:1px solid var(--edge);margin-top:26px;padding-top:22px;flex-wrap:wrap}.primary{background:var(--lime);border-color:var(--lime);color:#121a0b;padding:13px 26px}.primary:hover{background:#deffab}label{display:block;min-width:0;font-size:15px;color:#d3dad4}input,select{width:100%;display:block;margin:8px 0 14px}input[type=checkbox]{display:inline;width:auto;margin-right:8px;accent-color:var(--lime)}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.days button{padding:12px 0}footer{padding:22px 0 44px;font-size:13px;flex-wrap:wrap}.session{break-inside:avoid;margin:16px 0;padding:18px;background:#212623;border-radius:12px}.session h3{margin:0 0 10px;color:var(--lime)}.line{border-top:1px solid var(--edge);padding:9px 0;font-size:15px}.line span:last-child{white-space:nowrap}.line button{font-size:12px;padding:4px 8px;margin-left:8px}#warning{color:#ffbb91}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:9px}.choice{padding:14px;gap:12px}.choice div{font-size:16px}.choice p,nav button{font-size:12px}canvas{width:48%;height:auto;top:50%;right:-5%}section{padding:28px 0 20px}section p{max-width:62%;font-size:13px}h1{font-size:9vw}h2{font-size:22px}header{height:62px}.line{font-size:13px}.session{padding:12px}.bar{gap:8px}.bar button{padding:11px 14px}nav button{letter-spacing:-.4px}.days{gap:3px}.days button{font-size:13px}}
+@media print{body,body *{color:black!important;background:white!important;border-color:#ccc!important}button,footer,section,nav,em,.bar,#feedback{display:none!important}article,main,header{width:100%;padding:0;border:0}header{height:40px}.session{border:1px solid;padding:10px;margin:9px 0}.line{padding:4px}h2,h3,p{break-after:avoid}p{font-size:13px}}
+</style>
+<header><strong><em></em>REPFORM</strong><button id="lang">简体中文</button></header>
+<main><section><canvas width="800" height="560" aria-hidden="true"></canvas><div id="intro"></div></section><nav></nav><article></article></main><footer></footer>
+<script>
+const $=q=>document.querySelector(q)
+const ctx=$('canvas').getContext('2d')
+ctx.translate(400,280);ctx.rotate(-.57);ctx.scale(1.16,1.16)
+for(let i=-3;i<=3;i++){
+ let r=[49,112,167,185,167,112,49][i+3],x=i*68
+ for(let j=0;j<56;j++){
+ ctx.beginPath();ctx.ellipse(x+j-28,0,r*.49,r,0,0,Math.PI*2)
+ ctx.fillStyle=j===55?'#202b21':'#111812';ctx.fill()
+ ctx.strokeStyle=j%6===0||j===55?'#bdfa65':'#40542e';ctx.stroke()
+ }
+ for(let k=1;k<=6;k++){
+ ctx.beginPath();ctx.ellipse(x+27,0,r*.49*k/7,r*k/7,0,0,Math.PI*2);ctx.strokeStyle='#7eaa4b';ctx.stroke()
+ }
+}
+let zh=navigator.language.startsWith('zh'),step=0,plan=[],feedback=0
+const t=(a,b)=>zh?b:a,words=(a,b)=>t(a,b).split('|')
+const data={goal:0,level:1,equip:0,time:45,days:[0,2,4],focus:0,cardio:0,avoid:[],age:'',weight:'',height:'',fat:'',sleep:0}
+const goals=()=>words('Get lean|Build muscle|Get stronger|Stay active','减脂塑形|增加肌肉|提升力量|保持活力')
+const days=()=>words('Mon|Tue|Wed|Thu|Fri|Sat|Sun','周一|周二|周三|周四|周五|周六|周日')
+const gear=()=>words('Full gym|Dumbbells only|Bodyweight','健身房|仅哑铃|徒手')
+const icons=['M20 3C4 5 2 12 7 18Q20 23 20 3ZM3 22L15 10','M2 10v4M5 6v12M8 8v8M8 12h8M16 8v8M19 6v12M22 10v4','M14 2L4 14h7l-1 8 10-13h-7Z','M2 12h5l3-8 4 16 3-8h5']
+function select(key,title,list){return `<label>${title}<select id="${key}" onchange="data[this.id]=+this.value">${list.map((x,i)=>`<option value="${i}" ${data[key]===i?'selected':''}>${x}</option>`).join('')}</select></label>`}
+function metric(key,title,min,max){return `<label>${title}<input id="${key}" type="number" min="${min}" max="${max}" step="${key==='age'?1:0.1}" value="${data[key]}" oninput="data[this.id]=this.value"></label>`}
+function flip(key,i,el){let a=data[key];if(a.includes(i))a.splice(a.indexOf(i),1);else a.push(i);el.ariaPressed=String(a.includes(i));$('#warning').textContent=''}
+function go(n){
+ if(n>step && step===2 && !data.days.length){$('#warning').textContent=t('Choose at least one training day.','请至少选择一个训练日。');return}
+ if(n===4){for(let el of document.querySelectorAll('input'))if(!el.reportValidity())return
+ feedback=0;build()}
+ step=n;render();if(innerWidth<680||step===4)$('nav').scrollIntoView()
+}
+function render(){
+ document.documentElement.lang=zh?'zh-Hans':'en'
+ $('#lang').textContent=t('简体中文','English')
+ $('#intro').innerHTML='<small>'+t('4-WEEK TRAINING PLAN','四周训练计划')+'</small><h1>'+t('Build your<br><span>routine.</span>','定制你的<br><span>训练计划</span>')+'</h1><p>'+t('Choose your goal, set your schedule and take your plan with you.','选择目标和时间，下载专属训练计划。')+'</p>'
+ $('footer').innerHTML=t('18+ &nbsp; / &nbsp; No login · Answers stay in this tab','仅限成人 · 无需登录 · 数据仅保留在此页面')+'<a href="https://www.cdc.gov/physical-activity-basics/guidelines/adults.html" target="_blank" rel="noopener">'+t('CDC activity guidelines ↗','CDC 运动指南 ↗')+'</a>'
+ $('nav').innerHTML=words('Goal|Training|Schedule|Profile','目标|训练|时间|个人信息').map((x,i)=>`<button class="${i<=step?'on':''}" ${i>step?'disabled':''} onclick="go(${i})">0${i+1} &nbsp;${x}</button>`).join('')
+ let html=''
+ if(step===0){
+ let desc=words('Keep muscle while losing fat|Train for size and definition|Focus on the main lifts|Mix strength and cardio','保留肌肉，练出薄肌线条|增肌，打造饱满肌肉|专注基础力量训练|结合力量与有氧运动')
+ html='<h2>'+t('What’s your main goal?','你的主要目标是什么？')+'</h2><div class="grid">'+goals().map((g,i)=>`<button class="choice" aria-pressed="${data.goal===i}" onclick="data.goal=${i};document.querySelectorAll('.choice').forEach((e,j)=>e.ariaPressed=String(j===${i}))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[i]}"/></svg><div>${g}<p>${desc[i]}</p></div><i></i></button>`).join('')+'</div>'
+ }
+ if(step===1)html='<h2>'+t('How do you train?','你的训练条件')+'</h2><div class="grid">'+select('level',t('Experience','经验'),words('New to lifting|Returning after a break|Training regularly|Advanced','新手|恢复训练|规律训练|进阶'))+select('equip',t('Equipment','器械'),gear())+select('focus',t('Extra focus','重点部位'),words('Balanced|Upper body|Lower body|Core','全身均衡|上肢|下肢|核心'))+select('cardio',t('Cardio preference','有氧偏好'),words('Brisk walking|Cycling|Swimming|No scheduled cardio','快走|骑车|游泳|不安排有氧'))+'</div><h3>'+t('Movements to exclude','排除动作')+'</h3>'+words('Overhead presses|Knee-dominant exercises|Hip hinges|Upper-body pushing|Upper-body pulling|Direct core work','过头推举|膝主导动作|髋铰链动作|上肢推|上肢拉|核心专项').map((s,i)=>`<label><input type="checkbox" ${data.avoid.includes(i)?'checked':''} onchange="flip('avoid',${i},this)">${s}</label>`).join('')+'<p>'+t('Filters cover movement patterns only. For injuries or medical restrictions, get individual guidance before training.','筛选仅针对动作模式。如有伤病或医疗限制，请先咨询专业人士。')+'</p>'
+ if(step===2)html='<h2>'+t('When can you train?','你在哪几天训练？')+'</h2><div class="days">'+days().map((s,i)=>`<button aria-pressed="${data.days.includes(i)}" onclick="flip('days',${i},this)">${s}</button>`).join('')+'</div><h3>'+t('Time per session','每次时间')+'</h3><div class="days" style="grid-template-columns:repeat(4,1fr)">'+[20,30,45,60].map(x=>`<button aria-pressed="${data.time===x}" onclick="data.time=${x};render()">${x}${t(' min','分钟')}</button>`).join('')+'</div><p>'+t('Consecutive days may include lighter recovery sessions.','连续训练日可能会安排轻松恢复。')+'</p>'
+ if(step===3)html='<h2>'+t('Your starting point','你的起点')+'</h2><p>'+t('Optional · Measurements appear in your report. Training volume depends on experience and recovery.','可选 · 身体数据会显示在报告中。训练量根据经验和恢复情况调整。')+'</p><div class="grid">'+metric('age',t('Age (18+)','年龄（18岁以上）'),18,110)+metric('height',t('Height (cm)','身高（厘米）'),80,260)+metric('weight',t('Weight (kg)','体重（公斤）'),25,500)+metric('fat',t('Estimated body fat (%)','预估体脂率（%）'),2,80)+'</div>'+select('sleep',t('Recovery lately','近期恢复情况'),words('Typical|Low energy or poor sleep|Well rested','一般|疲劳或睡眠不足|休息充分'))
+ if(step===4)return report()
+ $('article').innerHTML=html+'<div role="alert" id="warning"></div><div class="row bar">'+(step?'<button onclick="go(step-1)">← '+t('Back','上一步')+'</button>':'<p>'+t('Step 1 of 4','第 1 步，共 4 步')+'</p>')+'<button class="primary" onclick="go(step+1)">'+(step===3?t('Generate plan','生成计划'):t('Continue','继续'))+' &nbsp; →</button></div>'
+}
+$('#lang').onclick=()=>{zh=!zh;render()}
+// Rows are movement patterns. Columns are gym, dumbbells and bodyweight.
+const library=[
+['Machine shoulder press/器械推肩|Seated dumbbell press/坐姿哑铃推肩','Standing dumbbell press/站姿哑铃推肩|Seated dumbbell press/坐姿哑铃推肩','Wall slides/靠墙滑臂|Standing arm raises/站姿举臂'],
+['Leg press/腿举|Goblet squat/高脚杯深蹲','Goblet squat/高脚杯深蹲|Dumbbell reverse lunge/哑铃后撤弓步','Chair squat/椅子深蹲|Bodyweight squat/徒手深蹲'],
+['Dumbbell Romanian deadlift/哑铃罗马尼亚硬拉|Hip thrust/臀推','Dumbbell glute bridge/哑铃臀桥|Dumbbell Romanian deadlift/哑铃罗马尼亚硬拉','Glute bridge/臀桥|Standing hip hinge/站姿髋铰链'],
+['Machine chest press/器械推胸|Dumbbell bench press/哑铃卧推','Dumbbell floor press/哑铃地板卧推|Close-grip floor press/窄握地板卧推','Wall push-up/靠墙俯卧撑|Knee push-up/跪姿俯卧撑|Push-up/俯卧撑'],
+['Seated cable row/坐姿绳索划船|Lat pulldown/高位下拉','Supported one-arm row/支撑单臂划船|Supported wide row/支撑宽握划船','Prone W raise/俯卧W抬臂|Prone reverse fly/俯卧反向飞鸟'],
+Array(3).fill('Dead bug/死虫式|Supine heel taps/仰卧交替点地')]
+function options(k){return library[k][data.equip].split('|').map(x=>x.split('/')[+zh])}
+function build(){
+ const d=data,order=[[1,3,4,2,5,0],[4,3,1,0,2,5],[1,2,4,3,5,0],[5,1,4,3,2,0]][d.focus]
+ const allowed=order.filter(k=>!d.avoid.includes(k)&&!(k===0&&d.avoid.includes(3)))
+ let active=[],n=0
+ plan=d.days.slice().sort((a,b)=>a-b).map(day=>{
+ const lift=active.every(x=>day-x>1&&day-x<6)&&allowed.length
+ if(lift)active.push(day)
+ let cardio=d.cardio===3?0:lift?Math.min(Math.max(0,d.time-22),[12,5,0,15][d.goal]):Math.min(30,d.time-5)
+ let sets=d.level<2||d.sleep===1?2:d.level===3&&d.sleep===2&&d.time>=45?4:3
+ let rest=d.goal===2?120:75
+ let budget=d.time-5-cardio
+ while(sets>1&&budget<sets*3*(0.8+rest/60))sets--
+ let count=Math.max(1,Math.floor(budget/(sets*(0.8+rest/60))))
+ const base=allowed.slice()
+ if(n%2&&d.focus===0)base.push(...base.splice(0,Math.min(3,Math.floor(base.length/2))))
+ else if(n%2&&base.length>3)base.splice(1,0,...base.splice(-2))
+ let moves=lift?base.slice(0,count).map(k=>({k,v:n%options(k).length})):[]
+ if(lift)n++
+ return {day,moves,sets,rest,cardio}
+ })
+}
+function report(){
+ let d=data,stats=[d.age&&d.age+t(' years',' 岁'),d.height&&d.height+' cm',d.weight&&d.weight+' kg',d.fat&&d.fat+t('% body fat','% 体脂'),d.weight&&d.fat&&t('Est. lean mass ','估算去脂体重 ')+(d.weight*(1-d.fat/100)).toFixed(1)+' kg'].filter(Boolean)
+ const cardio=words('Brisk walk|Bike ride|Swim','快走|骑车|游泳')[d.cardio]
+ let workouts=plan.map(({day,moves,rest,sets,cardio:minutes},i)=>{
+ const heading=moves.length?t('Strength','力量训练'):minutes?t('Cardio','有氧'):t('Rest','休息')
+ return '<div class="session"><h3>'+days()[day]+' &nbsp; / &nbsp; '+heading+'</h3>'+moves.map(({k,v},j)=>{
+ let reps=k===5?'6–10':d.goal===2&&d.level>1&&d.equip!==2?'5–8':d.goal===3?'10–15':'8–12'
+ return `<div class="line row"><span>${options(k)[v]}<button onclick="swap(${i},${j})">${t('Swap','替换')}</button></span><span>${Math.max(1,sets-(feedback===2?1:0))} × ${reps}</span></div>`
+ }).join('')+(moves.length?'<p>'+t('Rest '+rest+' sec between sets.','组间休息 '+rest+' 秒。')+'</p>':'')+(minutes?'<div class="line row"><span>'+cardio+'</span><span>'+minutes+t(' min',' 分钟')+'</span></div>':'')+'</div>'
+ }).join('')
+ const tips=words('Week 1 · Learn the movements and finish each set with a few reps left.|Week 2 · Add a rep where comfortable, within the listed range.|Week 3 · If all sets feel easy at the top of the range, try a small weight increase or a slower lowering phase.|Week 4 · Repeat your best comfortable week. Record the load and reps for next month.','第 1 周 · 熟悉动作，每组保留几次余力。|第 2 周 · 在建议范围内，轻松完成时可加一次。|第 3 周 · 所有组都能轻松达到次数上限时，略加重量或放慢下放速度。|第 4 周 · 重复最适合自己的训练周，记录重量和次数。')
+ $('article').innerHTML=`<div id="report"><h2>${goals()[d.goal]} · ${t('4 weeks','四周计划')}</h2><b>${gear()[d.equip]} · ${d.time}${t(' min available per session',' 分钟可用时间 / 次')}</b><p>${stats.join(' · ')}</p>
+ <p>${t('Repeat this schedule each week. Start with 5 minutes of easy movement. Numbers show sets × reps, per side when applicable. Rest on unlisted days.','每周重复此安排。先轻松热身 5 分钟。数字表示组数 × 次数，单侧动作每侧完成。其余日期休息。')}</p>
+ ${!plan.some(x=>x.moves.length)?'<p>'+t('All strength patterns excluded. Edit your filters to include strength work.','已排除所有力量动作，可修改筛选条件。')+'</p>':''}
+ ${workouts}<h3>${t('How to progress','每周进阶')}</h3>${tips.map(s=>'<p>'+s+'</p>').join('')}
+ <div id="feedback">${selectFeedback()}</div>
+ <p><b>${words('Keep a comfortable pace.|Next session, add one rep within the range if form stays steady.|Reduced by one set where possible. Keep the load easy and pause progression.','保持舒适节奏。|下次动作稳定时，在范围内增加一次。|已尽量减少一组。减轻负荷，暂停进阶。')[feedback]}</b></p>
+ <p>${t('General adult fitness only. Stop if you feel pain or dizziness. Choose cardio you can do comfortably. The CDC recommends working toward 150 minutes of moderate activity and at least two strength days weekly. Short schedules or filters may leave gaps.','仅供成人日常健身参考。疼痛或头晕时停止。选择能舒适完成的有氧运动。CDC 建议每周逐步达到 150 分钟中等强度运动及至少两天力量训练。时间或动作限制可能导致训练不足。')}</p></div>
+ <div class="row bar"><button onclick="go(3)">← ${t('Edit','修改')}</button><button onclick="savePlan()">↓ ${t('Download plan','下载计划')}</button><button class="primary" onclick="print()">${t('Print / Save PDF','打印 / 保存 PDF')}</button></div>`
+}
+function selectFeedback(){return '<h3>'+t('Weekly check-in','每周反馈')+'</h3><select aria-label="'+t('Difficulty','难度')+'" onchange="feedback=+this.value;report()">'+words('Just right|Too easy|Too hard','正合适|太轻松|太难').map((s,i)=>'<option '+(i===feedback?'selected':'')+' value="'+i+'">'+s+'</option>').join('')+'</select>'}
+function swap(i,j){let m=plan[i].moves[j];m.v=(m.v+1)%options(m.k).length;report()}
+function savePlan(){
+ const copy=$('#report').cloneNode(true)
+ copy.querySelectorAll('button,#feedback').forEach(e=>e.remove())
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Repform</title><style>'+$('style').textContent+'</style><main><header><strong>REPFORM</strong></header><article>'+copy.innerHTML+'</article></main>'],{type:'text/html'}))
+ a.download='Repform-4-weeks.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+render()
+</script></html>
